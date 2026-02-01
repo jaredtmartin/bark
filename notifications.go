@@ -1,7 +1,20 @@
 package bark
 
-import "github.com/jaredtmartin/bolt-go"
+import (
+	_ "embed"
 
+	"github.com/jaredtmartin/bolt-go"
+)
+
+//go:embed notifications.js
+var script string
+
+func Notifications() bolt.Element {
+	return bolt.Fragment(
+		bolt.Div("").Id("notifications").Class("fixed top-[100px] z-30 right-12 flex flex-col gap-2 text-white"),
+		bolt.Script(script),
+	)
+}
 func Notification(message, status string) bolt.Element {
 	var statusClasses string
 	switch status {
